@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "file": "invoice_08.jpg",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "v1",
+    "pages": 1,
+    "seconds": 3.73,
+    "input_tokens": 1286,
+    "output_tokens": 508
+  },
+  "extraction": {
+    "is_invoice": true,
+    "invoice_number": "TF-2026-0125",
+    "issue_date_text": "2026年1月25日",
+    "due_date_text": "2026年2月25日",
+    "supplier_name": "東京フーズ株式会社",
+    "supplier_registration_no": "T3030003000303",
+    "bill_to": "株式会社サンプル商事 経理部",
+    "currency": "JPY",
+    "lines": [
+      {
+        "description": "冷凍食材セット",
+        "quantity": 12,
+        "unit": "箱",
+        "unit_price": 8600,
+        "amount": 103200,
+        "tax_rate": 8
+      },
+      {
+        "description": "保冷配送料",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "amount": 6800,
+        "tax_rate": 10
+      }
+    ],
+    "subtotal": 110000,
+    "tax_rows": [
+      {
+        "rate": 10,
+        "taxable_amount": 6800,
+        "tax_amount": 680
+      },
+      {
+        "rate": 8,
+        "taxable_amount": 103200,
+        "tax_amount": 8256
+      }
+    ],
+    "total": 118936,
+    "handwritten_notes": [
+      {
+        "text": "至急",
+        "near_field": "addressee",
+        "meaning": "Urgent"
+      },
+      {
+        "text": "1234567 5 に変更",
+        "near_field": "bank account",
+        "meaning": "Change account number to 1234567 5"
+      }
+    ],
+    "uncertain_fields": []
+  }
+}

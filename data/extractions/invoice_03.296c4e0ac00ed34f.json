@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "file": "invoice_03.pdf",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "v1",
+    "pages": 1,
+    "seconds": 10.67,
+    "input_tokens": 1661,
+    "output_tokens": 557,
+    "thinking_tokens": null
+  },
+  "extraction": {
+    "is_invoice": true,
+    "invoice_number": "TF-2026-0115",
+    "issue_date_text": "2026年1月15日",
+    "due_date_text": "2026年2月15日",
+    "supplier_name": "東京フーズ株式会社",
+    "supplier_registration_no": "T3030003000303",
+    "bill_to": "株式会社サンプル商事  経理部",
+    "currency": "JPY",
+    "lines": [
+      {
+        "description": "業務用コーヒー豆 1kg",
+        "quantity": 24,
+        "unit": "袋",
+        "unit_price": 2800,
+        "amount": 67200,
+        "tax_rate": 8
+      },
+      {
+        "description": "紙コップ 100個入",
+        "quantity": 30,
+        "unit": "箱",
+        "unit_price": 1200,
+        "amount": 36000,
+        "tax_rate": 10
+      },
+      {
+        "description": "ミネラルウォーター 2L",
+        "quantity": 48,
+        "unit": "本",
+        "unit_price": 180,
+        "amount": 8640,
+        "tax_rate": 8
+      },
+      {
+        "description": "配送手数料",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "amount": 3500,
+        "tax_rate": 10
+      }
+    ],
+    "subtotal": 115340,
+    "tax_rows": [
+      {
+        "rate": 10,
+        "taxable_amount": 39500,
+        "tax_amount": 3950
+      },
+      {
+        "rate": 8,
+        "taxable_amount": 75840,
+        "tax_amount": 6067
+      }
+    ],
+    "total": 125357,
+    "handwritten_notes": [],
+    "uncertain_fields": []
+  }
+}

@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+# Run results stay local, but the Gemini results for the 12 samples are committed
+# so the demo runs without an API key.
+data/*
+!data/extractions/
+.DS_Store

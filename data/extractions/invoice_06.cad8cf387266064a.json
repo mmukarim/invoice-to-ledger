@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "file": "invoice_06.jpg",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "v1",
+    "pages": 1,
+    "seconds": 6.78,
+    "input_tokens": 1286,
+    "output_tokens": 369,
+    "thinking_tokens": null
+  },
+  "extraction": {
+    "is_invoice": true,
+    "invoice_number": "YM-2026-0122",
+    "issue_date_text": "2026年1月22日",
+    "due_date_text": "2026年2月28日",
+    "supplier_name": "ヤマダ製作所",
+    "supplier_registration_no": "T1010001000101",
+    "bill_to": "株式会社サンプル商事 経理部",
+    "currency": "JPY",
+    "lines": [
+      {
+        "description": "表面処理加工",
+        "quantity": 200,
+        "unit": "個",
+        "unit_price": 340,
+        "amount": 68000,
+        "tax_rate": null
+      },
+      {
+        "description": "特急対応費",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "amount": 25000,
+        "tax_rate": null
+      }
+    ],
+    "subtotal": 93000,
+    "tax_rows": [
+      {
+        "rate": 10,
+        "taxable_amount": 93000,
+        "tax_amount": 9300
+      }
+    ],
+    "total": 102300,
+    "handwritten_notes": [],
+    "uncertain_fields": []
+  }
+}

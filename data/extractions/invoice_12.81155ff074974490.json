@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "file": "invoice_12.jpg",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "v1",
+    "pages": 1,
+    "seconds": 6.55,
+    "input_tokens": 1286,
+    "output_tokens": 435
+  },
+  "extraction": {
+    "is_invoice": true,
+    "invoice_number": "MIT-2026-014",
+    "issue_date_text": "2026年2月10日",
+    "due_date_text": "2026年3月31日",
+    "supplier_name": "みらいITソリューションズ株式会社",
+    "supplier_registration_no": "T5050005000505",
+    "bill_to": "株式会社サンプル商事 経理部",
+    "currency": "JPY",
+    "lines": [
+      {
+        "description": "業務システム改修",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "amount": 450000,
+        "tax_rate": null
+      },
+      {
+        "description": "追加ライセンス",
+        "quantity": 5,
+        "unit": "本",
+        "unit_price": 24000,
+        "amount": 120000,
+        "tax_rate": null
+      },
+      {
+        "description": "値引き",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "amount": -30000,
+        "tax_rate": null
+      }
+    ],
+    "subtotal": 540000,
+    "tax_rows": [
+      {
+        "rate": 10,
+        "taxable_amount": 540000,
+        "tax_amount": 54000
+      }
+    ],
+    "total": 594000,
+    "handwritten_notes": [],
+    "uncertain_fields": []
+  }
+}

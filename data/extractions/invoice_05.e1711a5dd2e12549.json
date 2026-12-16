@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "file": "invoice_05.jpg",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "v1",
+    "pages": 1,
+    "seconds": 7.48,
+    "input_tokens": 1286,
+    "output_tokens": 445,
+    "thinking_tokens": null
+  },
+  "extraction": {
+    "is_invoice": true,
+    "invoice_number": "MIT-2026-011",
+    "issue_date_text": "2026年1月20日",
+    "due_date_text": "2026年2月28日",
+    "supplier_name": "みらいITソリューションズ株式会社",
+    "supplier_registration_no": "T5050005000505",
+    "bill_to": "株式会社サンプル商事 経理部",
+    "currency": "JPY",
+    "lines": [
+      {
+        "description": "基幹システム保守（1月分）",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "amount": 280000,
+        "tax_rate": null
+      },
+      {
+        "description": "障害対応（時間外）",
+        "quantity": 6,
+        "unit": "時間",
+        "unit_price": 12000,
+        "amount": 72000,
+        "tax_rate": null
+      },
+      {
+        "description": "VPN回線利用料",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "amount": 45000,
+        "tax_rate": null
+      }
+    ],
+    "subtotal": 397000,
+    "tax_rows": [
+      {
+        "rate": 10,
+        "taxable_amount": 397000,
+        "tax_amount": 39700
+      }
+    ],
+    "total": 436700,
+    "handwritten_notes": [],
+    "uncertain_fields": []
+  }
+}

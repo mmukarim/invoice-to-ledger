@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "file": "invoice_04.jpg",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "v1",
+    "pages": 1,
+    "seconds": 6.24,
+    "input_tokens": 1286,
+    "output_tokens": 497,
+    "thinking_tokens": null
+  },
+  "extraction": {
+    "is_invoice": true,
+    "invoice_number": "SATO-260118",
+    "issue_date_text": "2026/01/18",
+    "due_date_text": "2026/03/31",
+    "supplier_name": "有限会社佐藤商店",
+    "supplier_registration_no": "T2020002000202",
+    "bill_to": "株式会社サンプル商事 経理部",
+    "currency": "JPY",
+    "lines": [
+      {
+        "description": "事務用品セット",
+        "quantity": 15,
+        "unit": "セット",
+        "unit_price": 4800,
+        "amount": 72000,
+        "tax_rate": null
+      },
+      {
+        "description": "コピー用紙 A4",
+        "quantity": 60,
+        "unit": "箱",
+        "unit_price": 2450,
+        "amount": 147000,
+        "tax_rate": null
+      }
+    ],
+    "subtotal": 219000,
+    "tax_rows": [
+      {
+        "rate": 10,
+        "taxable_amount": 219000,
+        "tax_amount": 21900
+      }
+    ],
+    "total": 240900,
+    "handwritten_notes": [
+      {
+        "text": "受領",
+        "near_field": "addressee",
+        "meaning": "Received stamp"
+      },
+      {
+        "text": "1/20",
+        "near_field": "addressee",
+        "meaning": "Date January 20"
+      },
+      {
+        "text": "経理",
+        "near_field": "addressee",
+        "meaning": "Accounting department initial/stamp"
+      }
+    ],
+    "uncertain_fields": []
+  }
+}

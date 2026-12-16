@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "file": "invoice_10.jpg",
+    "model": "gemini-3.5-flash-lite",
+    "prompt_version": "v1",
+    "pages": 1,
+    "seconds": 7.06,
+    "input_tokens": 1286,
+    "output_tokens": 379
+  },
+  "extraction": {
+    "is_invoice": true,
+    "invoice_number": "SSL-2026-0203",
+    "issue_date_text": "2026年2月3日",
+    "due_date_text": "2026年3月31日",
+    "supplier_name": "新星ロジスティクス株式会社",
+    "supplier_registration_no": "T9090009000909",
+    "bill_to": "株式会社サンプル商事 経理部",
+    "currency": "JPY",
+    "lines": [
+      {
+        "description": "倉庫保管料(1月分)",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "amount": 120000,
+        "tax_rate": null
+      },
+      {
+        "description": "入出庫作業",
+        "quantity": 340,
+        "unit": "件",
+        "unit_price": 220,
+        "amount": 74800,
+        "tax_rate": null
+      }
+    ],
+    "subtotal": 194800,
+    "tax_rows": [
+      {
+        "rate": 10,
+        "taxable_amount": 194800,
+        "tax_amount": 19480
+      }
+    ],
+    "total": 214280,
+    "handwritten_notes": [],
+    "uncertain_fields": []
+  }
+}
