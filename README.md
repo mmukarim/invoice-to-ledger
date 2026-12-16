@@ -4,6 +4,8 @@ Reads supplier invoices (PDFs and scans, Japanese) with Gemini, checks what was
 read, registers the safe ones in the accounting system, and sends the rest to
 a person with the reason.
 
+Screenshots of a full run, in order: [`docs/screenshots/`](docs/screenshots/) (01 to 08).
+
 ## Run it
 
 Requires Python 3.9+. No API key is needed to run the 12 samples: their Gemini

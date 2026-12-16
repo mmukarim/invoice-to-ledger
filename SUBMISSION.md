@@ -3,7 +3,7 @@
 - Name: Md. Minhaz Ul Karim
 - Submission date (YYYY-MM-DD): 2026-12-16
 - Hours actually spent: 9
-- Repository / how to run it: https://github.com/mmukarim/invoice-to-ledger. `./run.sh` (details in README.md). No API key is needed for the demo: the real Gemini results for the 12 samples are committed and replayed from the cache. To call Gemini live, set your own `GEMINI_API_KEY` in `.env` and run `./run.sh process --refresh`.
+- Repository / how to run it: https://github.com/mmukarim/invoice-to-ledger. `./run.sh` (details in README.md). No API key is needed for the demo: the real Gemini results for the 12 samples are committed and replayed from the cache. To call Gemini live, set your own `GEMINI_API_KEY` in `.env` and run `./run.sh process --refresh`. Screenshots of a full run, in order: `docs/screenshots/` (01 to 08).
 
 ## 1. Understanding the request
 
