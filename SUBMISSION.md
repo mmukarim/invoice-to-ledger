@@ -18,8 +18,8 @@ What I built is the "something working first" he asked for: it runs on his 12 sa
 | What you wanted to ask | The assumption you made | Why |
 |---|---|---|
 | Should anything be registered with no person looking at it? | Yes, but only when every check passes; everything else waits for review | A wrong entry costs more than a 30-second review, and the CEO named a near-double-payment as the pain |
-| When the printed total disagrees with the lines (invoice 09: 1 yen), which wins? | Neither automatically. It goes to review marked as a probable supplier error | What to pay is an accounting decision; silently "fixing" a supplier's document is not ours to do |
-| Do handwritten notes change the data (invoice 08: due date changed to 3/15)? | Handwriting is never applied automatically. It is shown to the reviewer; printed values are kept until they decide | A note may come from the supplier or from our own staff, and the model misread this one (section 5) |
+| When the printed total disagrees with the lines (invoice 09: 1 yen), which wins? | Neither automatically. It goes to review marked as a probable supplier error | What to pay is an accounting decision; silently "fixing" a supplier's document is not my call to make |
+| Do handwritten notes change the data (invoice 08: due date changed to 3/15)? | Handwriting is never applied automatically. It is shown to the reviewer; printed values are kept until they decide | A note may come from the supplier or from the client's own staff, and the model misread this one (section 5) |
 | What should happen with suppliers missing from the partner master (invoice 10)? | Hold with the printed name and registration number so accounting can add the supplier | This API cannot add partners, and inventing a partner code is unsafe |
 | Is the invoice registration number the trusted supplier key? | Yes: match on it first, then on name and aliases; disagreement goes to review | It is unique and printed on every sample, while names vary (invoice 06 uses an alias) |
 | How is a duplicate defined? Can a supplier re-issue a corrected invoice under the same number? | Same supplier + invoice number = duplicate, blocked before the API (which also blocks it). A re-issue needs a person | Matches the API's rule; a corrected re-issue is rare and needs judgement anyway |
@@ -83,7 +83,7 @@ The payload always carries the **printed** totals, never my recalculation. If th
 **What you delegated to AI**
 
 - **Reading the invoices** (Gemini): constrained to a JSON schema, told to copy values exactly as printed, never calculate or correct, and keep handwriting separate.
-- **Writing the code** (Claude, as a pair programmer): I set the plan, the checks and the automation boundary; Claude drafted each file; I reviewed every file before committing. <!-- TODO Minhaz: adjust to your own words -->
+- **Writing the code** (Claude, as a pair programmer): before any code was written, I read the brief and the 12 invoices, then set the plan, the checks and where automation stops. That included choices like sending anything handwritten to review, sending the printed totals to the API instead of correcting them, and keeping the review screen on the standard library. Claude wrote the first draft of each file from that plan. I read every file before committing it, ran it end to end against the mock API, and asked for changes when something didn't match my intent. Two examples: I added the web review screen after first trying the CLI-only version, and I made the demo run without an API key so reviewers can run it straight away.
 
 **How you verified the output**
 
@@ -118,9 +118,9 @@ Constraints handled before calling the API: dates to `YYYY-MM-DD` (including era
 
 - **Cost per invoice**: measured on the 12 samples, about 1,500 input and 570 output tokens per invoice (the 26-line invoice: 3,400 in, 2,100 out). At paid-tier prices ($0.30 per million input tokens, $2.50 per million output), that is about **$0.002 per invoice**. Doubling for retries and longer invoices gives about $0.004. The real cost is the reviewer's time: about 40% of these samples need a person, at roughly a minute each.
 - **Monthly cost at 1,000 invoices**: model about **$2–4**. Review: if 20–40% need a person, about 200–400 minutes of clerk time, against roughly 3–5 minutes per invoice to type all 1,000 by hand today. Hosting for a small internal service is negligible by comparison.
-- **Processing time per invoice**: 4–7 seconds per call when the service is healthy; 20–60 seconds when Google returned 503 (busy) and we retried, which happened on 4 of 12 calls. Checks and the API call take milliseconds.
+- **Processing time per invoice**: 4–7 seconds per call when the service is healthy; 20–60 seconds when Google returned 503 (busy) and the code retried, which happened on 4 of 12 calls. Checks and the API call take milliseconds.
 - **Where this breaks first**: (1) the free tier: 500 requests a day, data used for training, and frequent 503s; production needs the paid tier and a queue with backoff. (2) Suppliers not in the master: every new supplier is held until someone adds it. (3) The JSON state file and single local user: fine for one clerk, not for several; it needs a database. (4) New layouts and heavy handwriting raise the review rate; the evaluation set must grow with real corrections.
-- **How you would find out if something was registered incorrectly**: every registration is in `data/audit.jsonl` with the exact payload and who approved it. A daily reconciliation compares `GET /invoices` with what we registered. A weekly random sample of auto-registered invoices is checked against the image, and every reviewer correction is added to the evaluation set so `evaluate` shows whether accuracy drifts. Supplier statements at month-end catch anything left.
+- **How you would find out if something was registered incorrectly**: every registration is in `data/audit.jsonl` with the exact payload and who approved it. A daily reconciliation compares `GET /invoices` with what the system registered. A weekly random sample of auto-registered invoices is checked against the image, and every reviewer correction is added to the evaluation set so `evaluate` shows whether accuracy drifts. Supplier statements at month-end catch anything left.
 
 ## 8. What you would do with another 8 hours
 
